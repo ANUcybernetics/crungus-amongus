@@ -17,9 +17,9 @@ jobs:
       run:
         working-directory: pipeline
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
-      - uses: jdx/mise-action@v5
+      - uses: jdx/mise-action@v5.3.0
 
       # The optimizer and analyzer shell out to these, and the tests run them.
       - name: Install media encoders
