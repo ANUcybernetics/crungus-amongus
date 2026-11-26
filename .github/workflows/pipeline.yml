@@ -3,9 +3,9 @@ name: Pipeline
 on:
   push:
     branches: [main]
-    paths: [pipeline/**, mise.toml, .github/workflows/pipeline.yml]
+    paths: [pipeline/**, mise.toml, mise.lock, .github/workflows/pipeline.yml]
   pull_request:
-    paths: [pipeline/**, mise.toml, .github/workflows/pipeline.yml]
+    paths: [pipeline/**, mise.toml, mise.lock, .github/workflows/pipeline.yml]
 
 permissions:
   contents: read
