@@ -5,7 +5,8 @@ title: >-
   sliders
 status: To Do
 assignee: []
-created_date: '2026-09-09 07:46'
+created_date: '2026-09-09T07:46:00Z'
+updated_date: '2026-12-05T12:16:37Z'
 labels:
   - pipeline
   - site
@@ -13,7 +14,7 @@ labels:
 dependencies:
   - TASK-1
 references:
-  - 'https://arxiv.org/abs/2004.02546'
+  - https://arxiv.org/abs/2004.02546
   - site/src/pages/eigen.astro
   - pipeline/src/crungus_amongus/bucket_sync.py
 priority: medium
@@ -75,3 +76,9 @@ Task-1 trains a generator and stops at a go/no-go gate. This task takes a genera
 - [ ] #10 README, AGENTS.md and the about page describe the generator, its stages and the weights-never-in-git constraint
 - [ ] #11 all pipeline and site checks are green, and the live page loads the generator from the bucket with the expected headers after sync and push
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05 with TASK-1, which it depends on: no GAN, ONNX or generator code exists and the gate was never attempted. Reopen together with TASK-1.
+<!-- SECTION:NOTES:END -->

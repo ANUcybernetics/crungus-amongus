@@ -3,17 +3,17 @@ id: TASK-1
 title: Train a StyleGAN2 on the archive and evaluate the eigencrungi quality gate
 status: To Do
 assignee: []
-created_date: '2026-09-09 06:48'
-updated_date: '2026-09-09 07:46'
+created_date: '2026-09-09T06:48:00Z'
+updated_date: '2026-12-05T12:16:37Z'
 labels:
   - pipeline
   - gan
 dependencies:
   - TASK-4
 references:
-  - 'https://arxiv.org/abs/2004.02546'
-  - 'https://arxiv.org/abs/2502.01639'
-  - 'https://arxiv.org/abs/2006.10738'
+  - https://arxiv.org/abs/2004.02546
+  - https://arxiv.org/abs/2502.01639
+  - https://arxiv.org/abs/2006.10738
   - pipeline/src/crungus_amongus/eigen.py
   - pipeline/src/crungus_amongus/analyzer.py
 priority: medium
@@ -80,3 +80,9 @@ Two hyperparameter attempts are allowed. If the gate still fails, record the gri
 - [ ] #6 if the gate fails after two hyperparameter attempts, the grids and metrics are recorded in the notes and the task is closed as failed
 - [ ] #7 weights and checkpoints never enter git, and all pipeline checks are green
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: never started (no StyleGAN/gan code, no state/gan/), and since 2026-09-10 the project has gone to meshes, the video archive, the display and the site redesign instead. TASK-2's CLIP-space eigencrungi is the shipped primary, as this task anticipated. Reopen with TASK-6 if the generator sliders are wanted.
+<!-- SECTION:NOTES:END -->
