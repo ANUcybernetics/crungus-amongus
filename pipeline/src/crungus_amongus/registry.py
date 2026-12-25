@@ -11,7 +11,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-import httpx
+import httpx2
 from loguru import logger
 from pydantic import BaseModel, Field
 
@@ -128,7 +128,7 @@ def _version_fields(
     return version.get("id"), created_at, _extract_input_schema(model_payload)
 
 
-def fetch_collection_models(client: httpx.Client, slug: str) -> list[dict[str, Any]]:
+def fetch_collection_models(client: httpx2.Client, slug: str) -> list[dict[str, Any]]:
     """Fetch every model object in a collection, following pagination."""
     models: list[dict[str, Any]] = []
     url: str | None = f"{REPLICATE_API_BASE}/collections/{slug}"
@@ -141,7 +141,7 @@ def fetch_collection_models(client: httpx.Client, slug: str) -> list[dict[str, A
     return models
 
 
-def fetch_model(client: httpx.Client, owner: str, name: str) -> dict[str, Any] | None:
+def fetch_model(client: httpx2.Client, owner: str, name: str) -> dict[str, Any] | None:
     """Fetch a single model, returning None when it no longer exists."""
     response = client.get(f"{REPLICATE_API_BASE}/models/{owner}/{name}")
     if response.status_code == 404:

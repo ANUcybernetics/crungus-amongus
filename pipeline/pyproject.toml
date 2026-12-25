@@ -9,7 +9,7 @@ dependencies = [
   "accelerate>=1.0",
   "boto3>=1.43.83",
   "diffusers>=0.36.0",
-  "httpx>=0.28.1",
+  "httpx2>=2.18.1",
   "loguru>=0.7.3",
   "numpy>=2.5.2",
   "open-clip-torch>=3.3.0",
@@ -44,3 +44,6 @@ dev = [
     "ruff>=0.17.3",
     "ty>=0.0.97",
 ]
+
+[tool.uv]
+exclude-newer = "7 days"

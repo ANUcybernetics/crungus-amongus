@@ -5,7 +5,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-import httpx
+import httpx2
 import pytest
 from PIL import Image
 
@@ -51,18 +51,18 @@ class FakeMeshy:
     def __init__(self, polls: int = 1, status: str = "SUCCEEDED") -> None:
         self.polls = polls
         self.status = status
-        self.requests: list[httpx.Request] = []
+        self.requests: list[httpx2.Request] = []
 
-    def __call__(self, request: httpx.Request) -> httpx.Response:
+    def __call__(self, request: httpx2.Request) -> httpx2.Response:
         self.requests.append(request)
         if request.method == "POST":
-            return httpx.Response(202, json={"result": "task-1"})
+            return httpx2.Response(202, json={"result": "task-1"})
         if request.url.host == "assets.meshy.example":
-            return httpx.Response(200, content=b"glTF-bytes")
+            return httpx2.Response(200, content=b"glTF-bytes")
         self.polls -= 1
         if self.polls > 0:
-            return httpx.Response(200, json={"status": "IN_PROGRESS", "progress": 50})
-        return httpx.Response(
+            return httpx2.Response(200, json={"status": "IN_PROGRESS", "progress": 50})
+        return httpx2.Response(
             200,
             json={
                 "status": self.status,
@@ -79,11 +79,11 @@ class FakeMeshy:
 
 def run(
     settings: Settings,
-    fake: Callable[[httpx.Request], httpx.Response],
+    fake: Callable[[httpx2.Request], httpx2.Response],
     timeout_s: float = 5.0,
 ) -> dict:
     async def go() -> dict:
-        async with httpx.AsyncClient(transport=httpx.MockTransport(fake)) as http:
+        async with httpx2.AsyncClient(transport=httpx2.MockTransport(fake)) as http:
             client = MeshyClient(http, "meshy-key", poll_interval_s=0.01)
             jobs = plan_meshes(settings)
             return await run_meshes(
@@ -162,8 +162,8 @@ def test_a_rejected_request_records_nothing(tmp_path: Path) -> None:
     settings = make_settings(tmp_path)
     queue(settings, STEM)
 
-    def broke(request: httpx.Request) -> httpx.Response:
-        return httpx.Response(402, json={"message": "insufficient credits"})
+    def broke(request: httpx2.Request) -> httpx2.Response:
+        return httpx2.Response(402, json={"message": "insufficient credits"})
 
     with pytest.raises(ExceptionGroup):
         run(settings, broke)

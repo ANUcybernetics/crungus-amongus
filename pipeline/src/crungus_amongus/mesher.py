@@ -21,7 +21,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-import httpx
+import httpx2
 from loguru import logger
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel, Field, field_validator
@@ -200,7 +200,7 @@ class MeshyClient:
     """
 
     def __init__(
-        self, http: httpx.AsyncClient, api_key: str, poll_interval_s: float
+        self, http: httpx2.AsyncClient, api_key: str, poll_interval_s: float
     ) -> None:
         self._http = http
         self._auth = {"Authorization": f"Bearer {api_key}"}

@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
-import httpx
+import httpx2
 from loguru import logger
 
 from .config import OUTPUTS_PER_PROMPT, PROMPTS, Modality, Settings
@@ -102,10 +102,10 @@ async def run_batch(
     counts: dict[str, int] = {}
     headers = {"Authorization": f"Bearer {settings.replicate_api_token}"}
     async with (
-        httpx.AsyncClient(headers=headers, timeout=90.0) as http,
+        httpx2.AsyncClient(headers=headers, timeout=90.0) as http,
         # presigned output URLs (e.g. R2) reject requests carrying an
         # Authorization header, so downloads use a clean client
-        httpx.AsyncClient(timeout=120.0, follow_redirects=True) as download_http,
+        httpx2.AsyncClient(timeout=120.0, follow_redirects=True) as download_http,
     ):
         client = ReplicateClient(http)
         semaphore = asyncio.Semaphore(policy.concurrency)
@@ -154,7 +154,7 @@ async def run_batch(
 async def _run_one(
     item: WorkItem,
     client: ReplicateClient,
-    download_http: httpx.AsyncClient,
+    download_http: httpx2.AsyncClient,
     settings: Settings,
     policy: RunPolicy,
     semaphore: asyncio.Semaphore,

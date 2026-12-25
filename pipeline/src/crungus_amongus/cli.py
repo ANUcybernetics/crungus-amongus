@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import UTC, datetime
 from typing import cast
 
-import httpx
+import httpx2
 import typer
 from loguru import logger
 
@@ -48,7 +48,7 @@ def discover(
 
     headers = {"Authorization": f"Bearer {settings.replicate_api_token}"}
     models = []
-    with httpx.Client(headers=headers, timeout=30.0) as client:
+    with httpx2.Client(headers=headers, timeout=30.0) as client:
         for modality in MODALITIES:
             curated = load_curated(settings.curated_models_path(modality), modality)
             collection = (
@@ -206,7 +206,7 @@ def mesh(
         raise typer.Exit(1)
 
     async def run() -> dict[str, int]:
-        async with httpx.AsyncClient(timeout=120.0, follow_redirects=True) as http:
+        async with httpx2.AsyncClient(timeout=120.0, follow_redirects=True) as http:
             client = MeshyClient(http, settings.meshy_api_key or "", POLL_INTERVAL_S)
             return await run_meshes(
                 jobs, settings, client, concurrency=concurrency, timeout_s=timeout

@@ -1,4 +1,4 @@
-"""Thin async Replicate predictions client over httpx.
+"""Thin async Replicate predictions client over httpx2.
 
 Deliberately not the official `replicate` package: we need explicit
 per-prediction timeout, cancellation, retry classification, and raw output
@@ -9,7 +9,7 @@ around the client's blocking/FileOutput conveniences.
 import asyncio
 from typing import Any
 
-import httpx
+import httpx2
 from loguru import logger
 from pydantic import BaseModel
 
@@ -46,7 +46,7 @@ class Prediction(BaseModel):
 
 
 class ReplicateClient:
-    def __init__(self, client: httpx.AsyncClient) -> None:
+    def __init__(self, client: httpx2.AsyncClient) -> None:
         self._client = client
 
     async def run_prediction(
@@ -78,7 +78,7 @@ class ReplicateClient:
             raise RetryablePredictionError(
                 f"timed out after {timeout_s:.0f}s"
             ) from None
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             # transport-level failure (ReadTimeout, connect errors, ...): the
             # prediction may still be running server-side — cancel and retry
             if prediction_id:
@@ -150,10 +150,10 @@ class ReplicateClient:
             await self._client.post(
                 f"{REPLICATE_API_BASE}/predictions/{prediction_id}/cancel"
             )
-        except httpx.HTTPError:
+        except httpx2.HTTPError:
             logger.warning("failed to cancel prediction {}", prediction_id)
 
-    def _checked(self, response: httpx.Response) -> Prediction:
+    def _checked(self, response: httpx2.Response) -> Prediction:
         if response.status_code == 429 or response.status_code >= 500:
             raise RetryablePredictionError(
                 f"HTTP {response.status_code}: {response.text[:200]}"
@@ -168,10 +168,10 @@ class ReplicateClient:
         return Prediction.model_validate_json(response.content)
 
 
-async def download(client: httpx.AsyncClient, url: str) -> bytes:
+async def download(client: httpx2.AsyncClient, url: str) -> bytes:
     try:
         response = await client.get(url, timeout=120.0)
         response.raise_for_status()
-    except httpx.HTTPError as exc:
+    except httpx2.HTTPError as exc:
         raise RetryablePredictionError(f"download failed: {exc}") from exc
     return response.content
