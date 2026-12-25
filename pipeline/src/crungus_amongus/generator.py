@@ -110,6 +110,18 @@ async def run_batch(
         client = ReplicateClient(http)
         semaphore = asyncio.Semaphore(policy.concurrency)
 
+        async def run_wave(wave: list[WorkItem]) -> list[str]:
+            async with asyncio.TaskGroup() as group:
+                tasks = [
+                    group.create_task(
+                        _run_one(
+                            item, client, download_http, settings, policy, semaphore
+                        )
+                    )
+                    for item in wave
+                ]
+            return [task.result() for task in tasks]
+
         by_model: dict[str, list[WorkItem]] = {}
         for item in items:
             by_model.setdefault(item.model.ref, []).append(item)
@@ -123,22 +135,10 @@ async def run_batch(
                 model_items[: policy.concurrency],
                 model_items[policy.concurrency :],
             )
-            results = await asyncio.gather(
-                *(
-                    _run_one(item, client, download_http, settings, policy, semaphore)
-                    for item in probe
-                )
-            )
+            results = await run_wave(probe)
             if rest:
                 if any(status == "succeeded" for status in results):
-                    results += await asyncio.gather(
-                        *(
-                            _run_one(
-                                item, client, download_http, settings, policy, semaphore
-                            )
-                            for item in rest
-                        )
-                    )
+                    results += await run_wave(rest)
                 else:
                     logger.warning(
                         "{}: probe wave all failed ({}); skipping {} remaining items",
