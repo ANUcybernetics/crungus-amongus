@@ -53,17 +53,19 @@ const summary =
     : `consistency ${value.toFixed(2)}: higher than ${percentile}% of ${modality} ${peers} (range ${lo.toFixed(2)}–${hi.toFixed(2)})`;
 ---
 
-{value !== null && <span
-  class="consistency mono"
-  title={`${summary}. Mean pairwise ${embedding} similarity within a prompt; archive cards show the higher prompt score`}
->
-  {label && <span class="label muted">{label}</span>}
-  <span class="strip" role="img" aria-label={summary}
-    ><span class="peers">{before}</span><span class="score">●</span
-    ><span class="peers">{after}</span></span
+{value !== null && (
+  <span
+    class="consistency mono"
+    title={`${summary}. Mean pairwise ${embedding} similarity within a prompt; archive cards show the higher prompt score`}
   >
-  <span>{value.toFixed(2)}</span>
-</span>}
+    {label && <span class="label muted">{label}</span>}
+    <span class="strip" role="img" aria-label={summary}
+      ><span class="peers">{before}</span><span class="score">●</span
+      ><span class="peers">{after}</span></span
+    >
+    <span>{value.toFixed(2)}</span>
+  </span>
+)}
 
 <style>
   /* one line always: a card that can't hold it shrinks the type instead

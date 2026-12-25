@@ -35,7 +35,9 @@ const models = generatedModels(siteData, "image");
       <p class="controls mono">
         <select id="model" aria-label="models shown">
           <option value="">all models</option>
-          {models.map((m) => <option value={m.slug}>{m.owner}/{m.name}</option>)}
+          {models.map((m) => (
+            <option value={m.slug}>{m.owner}/{m.name}</option>
+          ))}
         </select>
         <button id="single" type="button" aria-pressed="false">single</button>
         <button id="radio" type="button" aria-pressed="false">radio</button>

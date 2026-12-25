@@ -26,10 +26,12 @@ const span = dated.at(0) === dated.at(-1) ? dated.at(0) : `${dated.at(0)}—${da
       carries a soundtrack wherever the model can make one.
       {videoTotal > 0 && ` ${videoTotal} clips from ${models.length} models.`}
     </p>
-    {videoTotal > 0 && <p class="watch mono">
-      <a href={path("/display/video/")}>watch them all →</a>
-      <span class="muted"> every clip, shuffled, full screen</span>
-    </p>}
+    {videoTotal > 0 && (
+      <p class="watch mono">
+        <a href={path("/display/video/")}>watch them all →</a>
+        <span class="muted"> every clip, shuffled, full screen</span>
+      </p>
+    )}
   </section>
 
   {videoTotal === 0 ? (
@@ -38,14 +40,16 @@ const span = dated.at(0) === dated.at(-1) ? dated.at(0) : `${dated.at(0)}—${da
     <section aria-labelledby="video-heading">
       <h2 id="video-heading">The Video Archive</h2>
       {span && <p class="section-intro">Models from {span}</p>}
-      {years.map(([year, group]) => <section class="year" aria-label={`models from ${year}`}>
-        <h3 class="mono muted">{year}</h3>
-        <div class="grid">
-          {group.map((model) => (
-            <VideoCard model={model} />
-          ))}
-        </div>
-      </section>)}
+      {years.map(([year, group]) => (
+        <section class="year" aria-label={`models from ${year}`}>
+          <h3 class="mono muted">{year}</h3>
+          <div class="grid">
+            {group.map((model) => (
+              <VideoCard model={model} />
+            ))}
+          </div>
+        </section>
+      ))}
     </section>
   )}
 </Base>

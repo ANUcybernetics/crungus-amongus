@@ -37,7 +37,9 @@ const models = generatedModels(siteData, "video");
       <p class="controls mono">
         <select id="model" aria-label="models shown">
           <option value="">all models</option>
-          {models.map((m) => <option value={m.slug}>{m.owner}/{m.name}</option>)}
+          {models.map((m) => (
+            <option value={m.slug}>{m.owner}/{m.name}</option>
+          ))}
         </select>
         <button id="sound" type="button" aria-pressed="true">sound</button>
         <button id="skip" type="button">next</button>

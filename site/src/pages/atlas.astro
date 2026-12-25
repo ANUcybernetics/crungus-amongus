@@ -57,7 +57,9 @@ const yearColors: Record<string, string> = Object.fromEntries(
       and select an image to visit its model.
     </p>
     <p class="mono legend" aria-hidden="true">
-      {years.map((year) => <span><i style={`background: ${yearColors[year]}`}></i>{year}</span>)}
+      {years.map((year) => (
+        <span><i style={`background: ${yearColors[year]}`}></i>{year}</span>
+      ))}
     </p>
   </section>
 

@@ -113,53 +113,64 @@ const current = (item: NavItem) =>
     )}
   </head>
   <body>
-    {!bare && <div class="masthead">
-      <header>
-        <p class="wordmark">
-          {!unfold && <span aria-hidden="true">crungus am<span class="accent">o</span>ngus</span>}
-          {unfold && <span class="fold before" aria-hidden="true"
-            >{before.map((letter) => <span class="letter">{letter}</span>)}</span
-          >}
-          {unfold && <span class="accent" aria-hidden="true"
-            >o<span class="fold after"
-              >{after.map((letter) => <span class="letter">{letter}</span>)}</span
-            ></span
-          >}
-          <span class="visually-hidden">crungus amongus</span>
-        </p>
-        <nav aria-label="Site">
-          {groups.map((group) => <div class="group" role="group" aria-label={group.label}>
-            <span class="brace" aria-hidden="true">
-              <span class="group-label">{group.label}</span>
-            </span>
-            <span class="links">
-              {group.items.map((item) => <a
-                class="mono"
-                href={item.href}
-                aria-current={current(item)}
+    {!bare && (
+      <div class="masthead">
+        <header>
+          <p class="wordmark">
+            {!unfold && <span aria-hidden="true">crungus am<span class="accent">o</span>ngus</span>}
+            {unfold && (
+              <span class="fold before" aria-hidden="true">{
+                before.map((letter) => <span class="letter">{letter}</span>)
+              }</span>
+            )}
+            {unfold && (
+              <span class="accent" aria-hidden="true"
+                >o<span class="fold after">{
+                  after.map((letter) => <span class="letter">{letter}</span>)
+                }</span></span
               >
-                {item.label}
-              </a>)}
-            </span>
-          </div>)}
-          <a class="mono solo" href={about.href} aria-current={current(about)}>
-            {about.label}
-          </a>
-        </nav>
-      </header>
-    </div>}
-    {!bare && Astro.slots.has("heading") && <div class="heading">
-      <slot name="heading" />
-    </div>}
+            )}
+            <span class="visually-hidden">crungus amongus</span>
+          </p>
+          <nav aria-label="Site">
+            {groups.map((group) => (
+              <div class="group" role="group" aria-label={group.label}>
+                <span class="brace" aria-hidden="true">
+                  <span class="group-label">{group.label}</span>
+                </span>
+                <span class="links">
+                  {group.items.map((item) => (
+                    <a class="mono" href={item.href} aria-current={current(item)}>
+                      {item.label}
+                    </a>
+                  ))}
+                </span>
+              </div>
+            ))}
+            <a class="mono solo" href={about.href} aria-current={current(about)}>
+              {about.label}
+            </a>
+          </nav>
+        </header>
+      </div>
+    )}
+    {!bare && Astro.slots.has("heading") && (
+      <div class="heading">
+        <slot name="heading" />
+      </div>
+    )}
     <main class:list={{ bare }}>
       <slot />
     </main>
-    {!bare && <footer>
-      <p class="mono muted">
-        images and sounds generated from crungus prompts · <a href={path("/display/")}>display</a> ·
-        <a href="https://github.com/anucybernetics/crungus-amongus">source</a>
-      </p>
-    </footer>}
+    {!bare && (
+      <footer>
+        <p class="mono muted">
+          images and sounds generated from crungus prompts ·
+          <a href={path("/display/")}>display</a> ·
+          <a href="https://github.com/anucybernetics/crungus-amongus">source</a>
+        </p>
+      </footer>
+    )}
   </body>
 </html>
 
