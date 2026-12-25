@@ -201,11 +201,11 @@ describe("refusals", () => {
   it("reports the share the default filters blocked, over what was asked then", () => {
     const model = fakeModel({});
     // 2 of 8 default-era asks, not 2 of the 4 attempts behind today's corpus
-    expect(refusalRate(model.prompts[0]!)).toBe(0.25);
+    expect(refusalRate(model.prompts[0])).toBe(0.25);
     expect(modelRefusals(model)).toEqual({ refused: 2, asked: 8 });
   });
 
   it("has no rate for a prompt never asked under the defaults", () => {
-    expect(refusalRate(fakeModel({}).prompts[1]!)).toBeNull();
+    expect(refusalRate(fakeModel({}).prompts[1])).toBeNull();
   });
 });

@@ -52,7 +52,7 @@ function sheet(tiles = 2): Uint8ClampedArray {
     }
   }
   for (let tile = 1; tile < tiles; tile++) {
-    rgba[(0 * width + tile * SIDE) * 4] = 129; // pixel (0,0), red
+    rgba[tile * SIDE * 4] = 129; // pixel (0,0), red
     rgba[(1 * width + tile * SIDE + 1) * 4] = 127; // pixel (1,1), red
   }
   return rgba;
@@ -78,9 +78,9 @@ describe("eigen arithmetic", () => {
 
   it("dequantises components around 128", () => {
     const { basis } = decodeSheet(sheet(), SIDE * 2, SIDE, [component()]);
-    expect(basis[0]![0]).toBeCloseTo(1);
-    expect(basis[0]![9]).toBeCloseTo(-1);
-    expect(basis[0]![1]).toBeCloseTo(0);
+    expect(basis[0][0]).toBeCloseTo(1);
+    expect(basis[0][9]).toBeCloseTo(-1);
+    expect(basis[0][1]).toBeCloseTo(0);
   });
 
   it("reconstructs the mean at zero weight and moves with the weight", () => {
@@ -122,9 +122,9 @@ describe("the supervised axis", () => {
   it("leads the numbered components", () => {
     const list = sliders(payload);
     expect(list.map((s) => s.number)).toEqual([null, 1]);
-    expect(list[0]!.name).toBe("crungus-ness");
-    expect(list[0]!.axis.tile).toBe(2);
-    expect(list[0]!.axis.stability).toBe(1);
+    expect(list[0].name).toBe("crungus-ness");
+    expect(list[0].axis.tile).toBe(2);
+    expect(list[0].axis.stability).toBe(1);
   });
 
   it("moves the reconstruction on its own tile and σ", () => {
@@ -152,9 +152,9 @@ describe("the supervised axis", () => {
   it("lays tiles out after the mean when the payload predates tile indices", () => {
     const older = data();
     // @ts-expect-error — a payload written before axes carried a tile index
-    delete older.components[0]!.tile;
+    delete older.components[0].tile;
     // @ts-expect-error — as above
-    delete older.components[1]!.tile;
+    delete older.components[1].tile;
     expect(sliders(older).map((s) => s.axis.tile)).toEqual([1, 2]);
   });
 });

@@ -85,7 +85,7 @@ export function decodeSheet(
     // the pipeline's rows were pixels / 255, so a unit coefficient moves a
     // pixel by 255 × direction
     const factor = (255 * axis.scale) / 127;
-    for (let i = 0; i < tile.length; i++) tile[i] = (tile[i]! - 128) * factor;
+    for (let i = 0; i < tile.length; i++) tile[i] = (tile[i] - 128) * factor;
     return tile;
   });
   return { mean, basis };
@@ -102,10 +102,10 @@ export function reconstruct(
   const scaled = new Float32Array(pixels);
   scaled.set(mean);
   for (let j = 0; j < basis.length; j++) {
-    const c = (weights[j] ?? 0) * axes[j]!.sigma;
+    const c = (weights[j] ?? 0) * axes[j].sigma;
     if (c === 0) continue;
-    const tile = basis[j]!;
-    for (let i = 0; i < pixels; i++) scaled[i] = scaled[i]! + c * tile[i]!;
+    const tile = basis[j];
+    for (let i = 0; i < pixels; i++) scaled[i] = scaled[i] + c * tile[i];
   }
   for (let i = 0, o = 0; i < pixels; i += 3, o += 4) {
     out[o] = scaled[i]!;
@@ -239,7 +239,7 @@ export function clipPositions(data: ClipEigenData): ClipPositions {
   const values = new Float32Array(keys.length * width);
   keys.forEach((key, i) => {
     values[i * width] = data.text_coefficients[key] ?? 0;
-    const row = data.coefficients[key]!;
+    const row = data.coefficients[key];
     for (let j = 0; j < row.length; j++) values[i * width + j + 1] = row[j]!;
   });
   return { keys, width, values };
@@ -260,13 +260,13 @@ export function nearestKeys(
   for (let i = 0; i < keys.length; i++) {
     let sum = 0;
     for (let j = 0; j < width; j++) {
-      const delta = values[i * width + j]! - (weights[j] ?? 0);
+      const delta = values[i * width + j] - (weights[j] ?? 0);
       sum += delta * delta;
     }
     // keep the running top `count` rather than sorting nineteen thousand rows
     // on every slider move
     if (best.length < count || sum < best.at(-1)!.distance) {
-      const entry = { key: keys[i]!, distance: sum };
+      const entry = { key: keys[i], distance: sum };
       const at = best.findIndex((e) => sum < e.distance);
       best.splice(at === -1 ? best.length : at, 0, entry);
       if (best.length > count) best.pop();

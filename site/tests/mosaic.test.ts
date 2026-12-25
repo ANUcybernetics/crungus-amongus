@@ -31,7 +31,7 @@ describe("mosaic tiles", () => {
   });
 
   it("narrows to one model, and falls back to all for an unknown one", () => {
-    const model = data.models[0]!;
+    const model = data.models[0];
     const tiles = tilesFor(data, model.slug);
     expect(tiles.length).toBeGreaterThan(0);
     expect(tiles.every((t) => t.model === model)).toBe(true);
@@ -41,7 +41,7 @@ describe("mosaic tiles", () => {
 
 describe("opening a tile", () => {
   it("offers the other images from the tile's model and prompt", () => {
-    const tile = tilesFor(data)[0]!;
+    const tile = tilesFor(data)[0];
     const kin = relatives(tile);
     const prompt = tile.model.prompts.find((p) => p.prompt === tile.prompt)!;
     expect(kin.length).toBe(prompt.images.length - 1);
@@ -75,7 +75,7 @@ describe("shuffle bag", () => {
     const draw = shuffleBag(items);
     for (let round = 0; round < 3; round++) {
       const drawn = items.map(() => draw());
-      expect(drawn.toSorted()).toEqual(items);
+      expect(drawn.toSorted((a, b) => a - b)).toEqual(items);
     }
   });
 });

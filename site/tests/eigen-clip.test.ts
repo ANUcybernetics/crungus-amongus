@@ -92,8 +92,8 @@ describe("clipSliders", () => {
   it("leads with the supervised axis and numbers the components after it", () => {
     const sliders = clipSliders(data());
     expect(sliders.map((s) => s.number)).toEqual([null, 1, 2]);
-    expect(sliders[0]!.name).toBe("crungus-ness");
-    expect(sliders[0]!.axis.stability).toBe(1);
+    expect(sliders[0].name).toBe("crungus-ness");
+    expect(sliders[0].axis.stability).toBe(1);
   });
 });
 

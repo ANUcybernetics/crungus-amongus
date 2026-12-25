@@ -61,7 +61,7 @@ describe("JSON API", () => {
 
   it("builds links under a subpath deploy", () => {
     const sub = apiBase(siteData, new URL("https://example.test"), "/crungus");
-    expect(modelsIndex(siteData, sub).models[0]!.items).toContain(
+    expect(modelsIndex(siteData, sub).models[0].items).toContain(
       "https://example.test/crungus/api/models/",
     );
   });
@@ -71,8 +71,8 @@ describe("meshes in the JSON API", () => {
   // exactly one meshed image, whatever the archive currently holds
   const meshed: SiteData = structuredClone(siteData);
   for (const m of meshed.models) for (const p of m.prompts) for (const i of p.images) delete i.mesh;
-  const model = generatedModels(meshed, "image")[0]!;
-  const image = model.prompts.find((p) => p.images.length > 0)!.images[0]!;
+  const model = generatedModels(meshed, "image")[0];
+  const image = model.prompts.find((p) => p.images.length > 0)!.images[0];
   const mesh = `meshes/${image.key.slice(0, -".avif".length)}/task-1-e1.glb`;
   image.mesh = mesh;
 
