@@ -325,6 +325,11 @@ const imageTotal = models.reduce(
   /* the introduction on the left, the huddle in the space beside it */
   .intro {
     display: grid;
+
+    /* the meshes' boxes are wider than the creatures in them, so they reach
+       past the column; their edges are transparent, and clipping them here
+       keeps the page from scrolling sideways */
+    overflow-x: clip;
     /* the text takes the window's left half, less the page's margin */
     grid-template-columns: minmax(0, calc(50vw - var(--gutter))) minmax(0, 1fr);
     /* the title and text in the middle row, centred in the window below the
@@ -401,13 +406,6 @@ const imageTotal = models.reduce(
 
   .name .accent {
     color: var(--accent);
-  }
-
-  /* the meshes' boxes are wider than the creatures in them, so they reach
-     past the column; their edges are transparent, and clipping them here
-     keeps the page from scrolling sideways */
-  .intro {
-    overflow-x: clip;
   }
 
   .huddle model-viewer {

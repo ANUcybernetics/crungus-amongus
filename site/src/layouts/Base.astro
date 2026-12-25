@@ -224,6 +224,7 @@ const current = (item: NavItem) =>
      images page it starts as just the o and opens out (see .fold). The name
      is about 8.5em wide, so on a phone it shrinks to fit the window */
   .wordmark {
+    position: relative;
     font-family: var(--font-display);
     font-weight: 400;
     /* smaller than the type around it would suggest: at the root's full
@@ -257,10 +258,6 @@ const current = (item: NavItem) =>
      distance a letter takes to come up from the ground once it's clear of
      the o; and on each letter --at, its centre as a share of its half.
      Out of the flow, so the header's layout never moves */
-  .wordmark {
-    position: relative;
-  }
-
   .wordmark .accent:has(.fold) {
     z-index: 1;
     translate: calc(var(--slide, 0) * var(--fold-before, 0px)) 0;
