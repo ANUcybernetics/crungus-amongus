@@ -87,3 +87,11 @@ The site deploys to GitHub Pages on push to `main`. Corpus images are served
 from the bucket at the pipeline's thumbnail widths (`src/lib/images.ts`), so the
 build doesn't include the corpus. It fetches only the few link-preview images
 that it turns into JPEGs.
+
+## Licence
+
+The code is [MIT](LICENSE) licensed. The licence doesn't cover the fonts in
+`site/src/assets/fonts/`: Manrope is under the
+[SIL Open Font License](site/src/assets/fonts/Manrope-OFL.txt), Adequate belongs
+to [K-Type](https://www.k-type.com/licences/), and Archiv Grotesk is a trial
+font from Plusminus Type.
