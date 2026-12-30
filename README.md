@@ -2,8 +2,9 @@
 
 An archive of the [crungus](https://en.wikipedia.org/wiki/Crungus) — the
 creature that text-to-image models summon from a made-up word — recorded across
-~90 Replicate image models from DALL·E mini (2022) to the present, and what ~15
-text-to-music and ~55 text-to-video models make of the same word.
+123 Replicate image models from DALL·E mini (2022) to the present, and what 16
+text-to-music and 44 text-to-video models make of the same word. It's online at
+[crungusamong.us](https://crungusamong.us).
 
 Two components:
 
@@ -29,7 +30,7 @@ Stages are sequential, idempotent, and resumable:
 
 ```sh
 cd pipeline
-uv run crungus discover   # pin models from both collections + data/curated-*models.toml
+uv run crungus discover   # pin models from Replicate's image, music and video collections + data/curated-*models.toml
 uv run crungus generate   # run predictions (spends money; see --dry-run, --modality, --max-predictions)
 uv run crungus mesh       # images listed in data/mesh-queue.toml → Meshy GLBs (spends credits; see --dry-run)
 uv run crungus optimize   # originals → AVIF + srcset thumbnails / Opus + AAC / compressed GLB; needs avifenc, ffmpeg, gltf-transform
