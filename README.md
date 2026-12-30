@@ -2,9 +2,9 @@
 
 An archive of the [crungus](https://en.wikipedia.org/wiki/Crungus), the creature
 that text-to-image models summon from a made-up word. It records the crungus
-across 123 Replicate image models from DALL·E mini (2022) to the present, and
-what 16 text-to-music and 44 text-to-video models make of the same word. It's
-online at [crungusamong.us](https://crungusamong.us).
+across Replicate's image models, from DALL·E mini (2022) onwards, and what
+text-to-music and text-to-video models make of the same word. It's online at
+[crungusamong.us](https://crungusamong.us).
 
 Two components:
 
@@ -58,11 +58,11 @@ pnpm run dev
 Checks:
 `pnpm run typecheck && pnpm run lint && pnpm run lint:css && pnpm run format:check && pnpm run test && pnpm run build`
 
-The build also emits a static JSON API (shapes in `src/lib/api.ts`):
-`/api/models.json`, `/api/images.json`, `/api/audio.json`, `/api/videos.json`,
-`/api/meshes.json` and `/api/models/<slug>.json`. Entries link to the media in
-the bucket (they never embed it) and to the item's permalink, an anchor on its
-model page (`src/lib/permalink.ts`).
+The build also emits a static JSON API, such as `/api/models.json` and
+`/api/models/<slug>.json` (the routes are in `src/pages/api/`, and the shapes in
+`src/lib/api.ts`). Entries link to the media in the bucket (they never embed it)
+and to the item's permalink, an anchor on its model page
+(`src/lib/permalink.ts`).
 
 Deploys to GitHub Pages on push to `main`. Corpus images are served from the
 bucket at the pipeline's thumbnail widths (`src/lib/images.ts`), so the build
