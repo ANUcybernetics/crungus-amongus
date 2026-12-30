@@ -22,10 +22,22 @@ Two components:
   or one at a time, for a gallery screen, with crungus radio shuffling every
   clip over it on `?radio`)
 
-## Pipeline
+## Setup
 
-Requires `REPLICATE_API_TOKEN`, `MESHY_API_KEY` for `mesh`, and `CRUNGUS_S3_*`
-credentials for `sync` (all provided via the untracked mise `[env]` block).
+```sh
+mise install
+(cd pipeline && uv sync)
+(cd site && pnpm install)
+```
+
+The pipeline requires `REPLICATE_API_TOKEN`, `MESHY_API_KEY` for `mesh`, and
+`CRUNGUS_S3_*` credentials for `sync` (all provided via the untracked mise
+`[env]` block).
+
+## Usage
+
+### Pipeline
+
 Stages are sequential, idempotent, and resumable:
 
 ```sh
@@ -44,19 +56,12 @@ uv run crungus publish    # write site/src/data/models.json
 uv run crungus status     # progress/spend summary
 ```
 
-Checks:
-`uv run ruff check . && uv run ruff format --check . && uvx ty check && uv run pytest`
-
-## Site
+### Site
 
 ```sh
 cd site
-pnpm install
 pnpm run dev
 ```
-
-Checks:
-`pnpm run typecheck && pnpm run lint && pnpm run lint:css && pnpm run format:check && pnpm run test && pnpm run build`
 
 The build also emits a static JSON API, such as `/api/models.json` and
 `/api/models/<slug>.json` (the routes are in `src/pages/api/`, and the shapes in
@@ -64,7 +69,21 @@ The build also emits a static JSON API, such as `/api/models.json` and
 and to the item's permalink, an anchor on its model page
 (`src/lib/permalink.ts`).
 
-Deploys to GitHub Pages on push to `main`. Corpus images are served from the
-bucket at the pipeline's thumbnail widths (`src/lib/images.ts`), so the build
-doesn't include the corpus. It fetches only the few link-preview images that it
-turns into JPEGs.
+## Development
+
+The checks for `pipeline/`:
+
+```sh
+uv run ruff check . && uv run ruff format --check . && uvx ty check && uv run pytest
+```
+
+and for `site/`:
+
+```sh
+pnpm run typecheck && pnpm run lint && pnpm run lint:css && pnpm run format:check && pnpm run test && pnpm run build
+```
+
+The site deploys to GitHub Pages on push to `main`. Corpus images are served
+from the bucket at the pipeline's thumbnail widths (`src/lib/images.ts`), so the
+build doesn't include the corpus. It fetches only the few link-preview images
+that it turns into JPEGs.
