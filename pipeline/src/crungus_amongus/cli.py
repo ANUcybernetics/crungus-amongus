@@ -202,7 +202,7 @@ def mesh(
     if dry_run or not jobs:
         return
     if not settings.meshy_api_key:
-        logger.error("MESHY_API_KEY not set (add it to the mise [env] block)")
+        logger.error("MESHY_API_KEY not set (mise.toml lists the file it comes from)")
         raise typer.Exit(1)
 
     async def run() -> dict[str, int]:

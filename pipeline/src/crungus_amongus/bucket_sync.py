@@ -2,7 +2,7 @@
 
 Pattern cribbed from slop-university's ops/bucket-sync.py: boto3 against the
 Tigris S3 endpoint, immutable cache-control, parallel uploads. Credentials come
-from the untracked mise [env] block (CRUNGUS_S3_*), never the repo.
+from the environment (CRUNGUS_S3_*), never the repo.
 
 Four roots, and the difference between them is what may be cached forever. A
 corpus key embeds the pinned model version that produced it, so its content can
@@ -77,7 +77,7 @@ def sync_optimized(settings: Settings, force: bool = False) -> tuple[int, int]:
     if not (settings.s3_access_key_id and settings.s3_secret_access_key):
         raise RuntimeError(
             "CRUNGUS_S3_ACCESS_KEY_ID / CRUNGUS_S3_SECRET_ACCESS_KEY not set "
-            "(add them to the [env] block of ~/.config/mise/config.local.toml)"
+            "(mise.toml lists the files they come from)"
         )
 
     s3 = boto3.client(

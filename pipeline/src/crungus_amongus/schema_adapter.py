@@ -45,7 +45,7 @@ def resolve_env(value: Any, ref: str) -> Any:
 
     A few models are passthroughs that want the caller's own provider key.
     That key never goes in the tracked curated file: the file names the
-    variable, the value comes from the untracked mise [env] block. An unset
+    variable, the value comes from the environment. An unset
     variable is a schema incompatibility rather than a prediction sent with a
     literal "${VAR}" in it — never guess-and-spend.
     """

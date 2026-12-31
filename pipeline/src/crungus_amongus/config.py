@@ -71,7 +71,7 @@ class Settings(BaseSettings):
     # only `crungus mesh` needs it, and only to spend
     meshy_api_key: str | None = None
 
-    # Tigris bucket (credentials live in the untracked mise [env] block)
+    # Tigris bucket (credentials come from the environment)
     s3_endpoint: str = Field(
         "https://fly.storage.tigris.dev", validation_alias="CRUNGUS_S3_ENDPOINT"
     )

@@ -5,3 +5,11 @@ node = "26"
 pnpm = "latest"
 # crungus optimize compresses Meshy GLBs with it, as avifenc does images
 "npm:@gltf-transform/cli" = "4.5.1"
+
+[env]
+# Ben's encrypted API keys. On any other machine the files don't exist, and mise
+# skips them.
+_.file = [
+  { path = "~/.dotfiles/private/secrets/crungus-amongus.env.json", redact = true },
+  { path = "~/.dotfiles/private/secrets/meshy.env.json", redact = true },
+]

@@ -25,14 +25,14 @@ Two components:
 ## Setup
 
 ```sh
+mise trust
 mise install
 (cd pipeline && uv sync)
 (cd site && pnpm install)
 ```
 
 The pipeline requires `REPLICATE_API_TOKEN`, `MESHY_API_KEY` for `mesh`, and
-`CRUNGUS_S3_*` credentials for `sync` (all provided via the untracked mise
-`[env]` block).
+`CRUNGUS_S3_*` credentials for `sync`, all as environment variables.
 
 ## Usage
 
